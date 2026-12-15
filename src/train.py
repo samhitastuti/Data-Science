@@ -5,7 +5,6 @@ from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import accuracy_score
 from src.features import load_all, build_continuous, make_features, FEATURES
 
-# ---------- data ----------
 raw = load_all()
 df = make_features(build_continuous(raw))
 df.to_csv("data/processed/features.csv", index=False)
@@ -13,7 +12,6 @@ df.to_csv("data/processed/features.csv", index=False)
 split = int(len(df) * 0.8)          # time-based split, no shuffling
 train, test = df.iloc[:split], df.iloc[split:]
 
-# ---------- experiment ----------
 mlflow.set_experiment("ng-direction")
 
 configs = [
@@ -41,7 +39,7 @@ for params in configs:
         mlflow.log_metric("train_accuracy", train_acc)
         mlflow.log_metric("accuracy", test_acc)
 
-        # artifact: the model itself
+        # artifact
         mlflow.sklearn.log_model(
             model,
             name="model",
@@ -53,6 +51,5 @@ for params in configs:
         if test_acc > best_acc:
             best_acc, best_model = test_acc, model
 
-# ---------- save the best one for the API ----------
 joblib.dump(best_model, "models/model.joblib")
 print("best test accuracy:", round(best_acc, 4), "-> saved models/model.joblib")

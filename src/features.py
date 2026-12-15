@@ -23,7 +23,7 @@ def _first_available(df, candidates, name):
     return df[cols].bfill(axis=1).iloc[:, 0]
 
 def build_continuous(raw: pd.DataFrame) -> pd.DataFrame:
-    """One row per contract per day -> keep the highest-volume contract each day."""
+    
     df = pd.DataFrame({
         "date": pd.to_datetime(raw["date"]),
         "close": _first_available(raw, CLOSE_COLS, "close/settle"),
