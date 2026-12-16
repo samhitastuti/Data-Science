@@ -5,3 +5,6 @@ mlruns/
 *.pkl
 *.joblib
 .github/
+mlflow.db
+logs/
+data/processed/

@@ -1,3 +1,0 @@
-2026-12-15 18:16:25,708 | INFO | app.model | Model loaded from models/model.joblib
-2026-12-15 18:18:09,186 | INFO | ng-api | predict_batch | n=2
-2026-12-15 18:21:18,354 | INFO | ng-api | Shutting down
