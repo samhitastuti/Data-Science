@@ -1,5 +1,0 @@
-pyspark 
-pandas
-matplotlib
-seaborn
-pyarrow

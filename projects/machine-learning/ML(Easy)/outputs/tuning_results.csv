@@ -1,0 +1,6 @@
+Model,Best_CV_RMSE,Test_RMSE,Best_Parameters
+XGBoost,81.07882766723633,80.46211118841019,"{'model__learning_rate': 0.1, 'model__max_depth': 6, 'model__n_estimators': 200}"
+Random Forest,96.05060543577741,100.96431999207674,"{'model__max_depth': 15, 'model__min_samples_leaf': 1, 'model__n_estimators': 100}"
+Decision Tree,115.00369741966252,111.33901865964567,"{'model__max_depth': 15, 'model__min_samples_split': 20}"
+Lasso,108.45950956492143,133.83997895297398,{'model__alpha': 0.001}
+Ridge,108.76885716483476,133.8435781591443,{'model__alpha': 0.1}
