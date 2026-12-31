@@ -1,0 +1,109 @@
+MATCH path =
+(a:Person {name: "Alice"})
+-[:FRIENDS_WITH*]-
+(f:Person {name: "Frank"})
+RETURN [n IN nodes(path) | n.name] AS Path,
+length(path) AS Hops
+ORDER BY Hops;
+
+MATCH (a:Person {name: "Alice"})
+-[:FRIENDS_WITH*2..3]-(person)
+WHERE person <> a
+RETURN DISTINCT person.name;
+
+MATCH (d:Person {name: "David"}),
+(c:Person {name: "Charlie"})
+MATCH path = shortestPath(
+(d)-[:FRIENDS_WITH*]-(c)
+)
+RETURN [n IN nodes(path) | n.name] AS Path,
+length(path) AS Distance;
+
+MATCH (b:Person {name: "Bob"})
+-[:FRIENDS_WITH*1..2]-(person)
+RETURN DISTINCT person.name;
+
+MATCH (c:Person {name: "Charlie"})-[:FRIENDS_WITH]-(friend)
+RETURN friend.name;
+
+MATCH path =
+(a:Person {name: "Alice"})
+-[:FRIENDS_WITH*1..3]-(person)
+RETURN
+[n IN nodes(path) | n.name] AS Path,
+length(path) AS Hops
+ORDER BY Hops;
+
+MATCH (a:Person {name: "Alice"})
+      -[:FRIENDS_WITH*1..3]-(person)
+RETURN DISTINCT person.name;
+
+MATCH (a:Person {name: "Alice"})
+      -[:FRIENDS_WITH*3]-(person)
+RETURN DISTINCT person.name;
+
+MATCH (a:Person {name: "Alice"})
+      -[:FRIENDS_WITH*2]-(person)
+RETURN DISTINCT person.name;
+
+MATCH (a:Person {name: "Alice"}),
+(f:Person {name: "Frank"})
+MATCH path = shortestPath(
+    (a)-[:FRIENDS_WITH*]-(f)
+)
+RETURN length(path) AS Distance;
+
+MATCH (a:Person {name: "Alice"}),
+(f:Person {name: "Frank"})
+MATCH path = shortestPath(
+    (a)-[:FRIENDS_WITH*]-(f)
+)
+RETURN [node IN nodes(path) | node.name] AS ShortestPath;
+
+MATCH (a:Person {name: "Alice"}),
+(f:Person {name: "Frank"})
+MATCH path = shortestPath(
+    (a)-[:FRIENDS_WITH*]-(f)
+)
+RETURN path;
+
+MATCH (a:Person {name: "Alice"})-[:FRIENDS_WITH]-(friend)
+RETURN friend.name;
+
+MATCH (p:Person)-[r:FRIENDS_WITH]->(f:Person)
+RETURN p, r, f;
+
+MATCH (a:Person)-[:FRIENDS_WITH]-(b:Person)
+RETURN a.name, b.name;
+
+MATCH
+(a:Person {name: "Alice"}),
+(b:Person {name: "Bob"}),
+(c:Person {name: "Charlie"}),
+(d:Person {name: "David"}),
+(e:Person {name: "Emma"}),
+(f:Person {name: "Frank"})
+CREATE
+(a)-[:FRIENDS_WITH]->(b),
+(a)-[:FRIENDS_WITH]->(c),
+(b)-[:FRIENDS_WITH]->(d),
+(b)-[:FRIENDS_WITH]->(e),
+(c)-[:FRIENDS_WITH]->(f),
+(d)-[:FRIENDS_WITH]->(e),
+(e)-[:FRIENDS_WITH]->(f);
+
+CREATE
+(Alice:Person {name: "Alice", age: 22}),
+(Bob:Person {name: "Bob", age: 24}),
+(Charlie:Person {name: "Charlie", age: 21}),
+(David:Person {name: "David", age: 25}),
+(Emma:Person {name: "Emma", age: 23}),
+(Frank:Person {name: "Frank", age: 26});
+
+CREATE
+(Alice:Person {name: "Alice", age: 22}),
+(Bob:Person {name: "Bob", age: 24}),
+(Charlie:Person {name: "Charlie", age: 21}),
+(David:Person {name: "David", age: 25}),
+(Emma:Person {name: "Emma", age: 23}),
+(Frank:Person {name: "Frank", age: 26});
