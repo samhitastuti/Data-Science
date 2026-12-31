@@ -1,0 +1,46 @@
+Feature,Importance
+categorical__Contract_Month-to-month,0.27862585
+categorical__TechSupport_No,0.1340815
+categorical__OnlineSecurity_No,0.11467104
+categorical__InternetService_Fiber optic,0.07394361
+categorical__OnlineBackup_No internet service,0.05310821
+categorical__Contract_Two year,0.042624604
+categorical__PaymentMethod_Electronic check,0.038651954
+numeric__tenure,0.01984881
+categorical__OnlineSecurity_No internet service,0.0183743
+categorical__PaperlessBilling_No,0.01767495
+categorical__InternetService_No,0.017549377
+categorical__StreamingTV_Yes,0.014927962
+categorical__PaperlessBilling_Yes,0.014229543
+categorical__OnlineBackup_No,0.013366643
+categorical__StreamingMovies_Yes,0.013084514
+numeric__MonthlyCharges,0.010498414
+categorical__Contract_One year,0.00970048
+numeric__TotalCharges,0.009255437
+categorical__MultipleLines_No,0.008086303
+categorical__Dependents_No,0.0074898815
+categorical__StreamingTV_No,0.0068208096
+categorical__OnlineBackup_Yes,0.006204689
+categorical__MultipleLines_No phone service,0.006074839
+categorical__gender_Female,0.0059970035
+numeric__SeniorCitizen,0.005955927
+categorical__gender_Male,0.0053281235
+categorical__PaymentMethod_Bank transfer (automatic),0.005285415
+categorical__Dependents_Yes,0.0050478266
+categorical__PhoneService_No,0.0048519024
+categorical__MultipleLines_Yes,0.004397909
+categorical__TechSupport_Yes,0.0042572347
+categorical__PaymentMethod_Mailed check,0.0039001745
+categorical__PhoneService_Yes,0.0038213173
+categorical__InternetService_DSL,0.0038095128
+categorical__Partner_No,0.0037704506
+categorical__PaymentMethod_Credit card (automatic),0.003328071
+categorical__StreamingMovies_No,0.0032223365
+categorical__DeviceProtection_No,0.003204757
+categorical__DeviceProtection_Yes,0.0027961652
+categorical__OnlineSecurity_Yes,0.002132162
+categorical__Partner_Yes,0.0
+categorical__TechSupport_No internet service,0.0
+categorical__DeviceProtection_No internet service,0.0
+categorical__StreamingMovies_No internet service,0.0
+categorical__StreamingTV_No internet service,0.0
